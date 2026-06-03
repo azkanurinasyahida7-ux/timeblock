@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Blocker — Minimalist with 8-Bit Retro Chimes</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .google-title {
+            font-family: 'Product Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased p-6 md:p-12">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <header class="flex items-center justify-between mb-12 border-b border-gray-200 pb-5">
+            <div class="flex items-center space-x-2 text-2xl font-medium google-title tracking-tight">
+                <span class="text-[#4285F4]">T</span>
+                <span class="text-[#EA4335]">i</span>
+                <span class="text-[#FBBC05]">m</span>
+                <span class="text-[#34A853]">e</span>
+                <span class="text-[#4285F4] ml-1">B</span>
+                <span class="text-[#EA4335]">l</span>
+                <span class="text-[#FBBC05]">o</span>
+                <span class="text-[#34A853]">c</span>
+                <span class="text-[#4285F4]">k</span>
+            </div>
+            <div class="text-sm text-gray-500 font-normal" id="current-date"></div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="md:col-span-1 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs h-fit">
+                <h2 class="text-gray-900 text-lg font-medium mb-5 google-title">Tambah Blok Waktu</h2>
+                
+                <form id="block-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-500 mb-1">NAMA AKTIVITAS</label>
+                        <input type="text" id="task-name" required placeholder="Contoh: Belajar Coding" 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#4285F4] focus:ring-1 focus:ring-[#4285F4]">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">MULAI</label>
+                            <input type="time" id="start-time" required 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#4285F4]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">SELESAI</label>
+                            <input type="time" id="end-time" required 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-[#4285F4]">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-medium text-gray-500 mb-1">LABEL WARNA</label>
+                        <div class="flex space-x-2 mt-1">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="color-block" value="#4285F4" checked class="sr-only peer">
+                                <div class="w-6 h-6 rounded-full bg-[#4285F4] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-gray-600"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="color-block" value="#EA4335" class="sr-only peer">
+                                <div class="w-6 h-6 rounded-full bg-[#EA4335] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-gray-600"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="color-block" value="#FBBC05" class="sr-only peer">
+                                <div class="w-6 h-6 rounded-full bg-[#FBBC05] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-gray-600"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="color-block" value="#34A853" class="sr-only peer">
+                                <div class="w-6 h-6 rounded-full bg-[#34A853] peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-gray-600"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full mt-2 bg-[#4285F4] hover:bg-[#357ae8] text-white font-medium py-2 px-4 rounded-lg text-sm shadow-sm transition cursor-pointer">
+                        Blokir Waktu
+                    </button>
+                </form>
+
+                <div class="mt-4 p-3 bg-gray-50 border border-gray-200 rounded-xl flex flex-col gap-2">
+                    <span class="text-[11px] font-semibold text-gray-500 block">🕹️ TES MELODI GAME (8 NADA):</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="playStartSound()" class="px-2 py-1 bg-blue-50 text-[#4285F4] hover:bg-blue-100 rounded-md text-xs font-bold cursor-pointer transition">⚔️ Start Quest</button>
+                        <button onclick="playEndSound()" class="px-2 py-1 bg-red-50 text-[#EA4335] hover:bg-red-100 rounded-md text-xs font-bold cursor-pointer transition">💀 Game Over</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-gray-900 text-lg font-medium google-title">Jadwal Hari Ini</h2>
+                    <button id="clear-all" class="text-xs text-gray-400 hover:text-red-500 transition cursor-pointer">Hapus Semua</button>
+                </div>
+                
+                <div id="timeline" class="relative pl-6 border-l-2 border-gray-100 space-y-4 min-h-[300px]">
+                    <div id="empty-state" class="text-sm text-gray-400 py-12 text-center">Belum ada blok waktu. Mulai rencanakan harimu!</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', dateOptions);
+
+        const form = document.getElementById('block-form');
+        const timeline = document.getElementById('timeline');
+        const emptyState = document.getElementById('empty-state');
+        const clearAllBtn = document.getElementById('clear-all');
+
+        let timeBlocks = JSON.parse(localStorage.getItem('timeBlocks')) || [];
+
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        // Fungsi pembuat nada chip-tune retro
+        function playRetroTone(freq, startTime, duration, type = 'square', volume = 0.04) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = type; // 'square' untuk vibe renyah 8-bit, 'triangle' untuk bass bulat lembut
+            osc.frequency.setValueAtTime(freq, startTime);
+            
+            gainNode.gain.setValueAtTime(volume, startTime);
+            gainNode.gain.setValueAtTime(volume, startTime + duration - 0.01);
+            gainNode.gain.linearRampToValueAtTime(0.0001, startTime + duration);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        // MELODI MULAI (8 NADA): Tema Kemenangan / Power-Up Panjang ala RPG Klasik
+        function playStartSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const step = 0.09; // Tempo cepat berirama
+            
+            playRetroTone(523.25, now, step, 'square');          // 1. C5
+            playRetroTone(587.33, now + step, step, 'square');    // 2. D5
+            playRetroTone(659.25, now + step*2, step, 'square');  // 3. E5
+            playRetroTone(783.99, now + step*3, step, 'square');  // 4. G5
+            playRetroTone(659.25, now + step*4, step, 'square');  // 5. E5
+            playRetroTone(783.99, now + step*5, step, 'square');  // 6. G5
+            playRetroTone(880.00, now + step*6, step, 'square');  // 7. A5
+            playRetroTone(1046.50, now + step*7, step*4, 'square', 0.03); // 8. C6 (Sustained gahar!)
+        }
+
+        // MELODI SELESAI (8 NADA): Tema Game Over / Sesi Habis yang Dramatis & Turun Perlahan
+        function playEndSound() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            
+            // Menggunakan struktur jeda kustom biar temponya terdengar melambat (ritardando)
+            playRetroTone(523.25, now, 0.12, 'square');         // 1. C5
+            playRetroTone(493.88, now + 0.12, 0.12, 'square');  // 2. B4
+            playRetroTone(440.00, now + 0.24, 0.12, 'square');  // 3. A4
+            playRetroTone(392.00, now + 0.36, 0.15, 'square');  // 4. G4
+            playRetroTone(349.23, now + 0.51, 0.15, 'square');  // 5. F4
+            playRetroTone(329.63, now + 0.66, 0.20, 'square');  // 6. E4
+            playRetroTone(293.66, now + 0.86, 0.25, 'square');  // 7. D4
+            playRetroTone(220.00, now + 1.11, 0.80, 'triangle', 0.08); // 8. A3 (Bass sub-retro penutup)
+        }
+
+        function parseTimeToDate(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const date = new Date();
+            date.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            return date;
+        }
+
+        function renderTimeline() {
+            const blocks = timeline.querySelectorAll('.time-block-item');
+            blocks.forEach(b => b.remove());
+
+            if (timeBlocks.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            timeBlocks.sort((a, b) => a.start.localeCompare(b.start));
+
+            timeBlocks.forEach((block, index) => {
+                const item = document.createElement('div');
+                item.className = 'time-block-item relative p-4 rounded-xl border-l-4 transition flex flex-col justify-between group overflow-hidden';
+                item.id = `block-${index}`;
+                item.style.borderColor = block.color;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-1">
+                        <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-6 w-full">
+                            <div class="w-28 flex-shrink-0">
+                                <span class="text-xs font-semibold text-gray-500 block">${block.start} - ${block.end}</span>
+                            </div>
+                            <div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2 pr-8">
+                                <span class="text-sm font-medium text-gray-800 task-title">${block.name}</span>
+                                <span class="text-xs status-container font-mono px-2 py-0.5 rounded-md"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar-container w-full h-1 bg-gray-100 absolute bottom-0 left-0 hidden">
+                        <div class="progress-bar-fill h-full bg-[#4285F4] transition-all duration-1000 ease-linear" style="width: 0%;"></div>
+                    </div>
+
+                    <button onclick="deleteBlock(${index})" class="text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition text-xs p-1 cursor-pointer absolute right-4 top-4">
+                        ✕
+                    </button>
+                `;
+                timeline.appendChild(item);
+            });
+
+            updateTimers();
+        }
+
+        function updateTimers() {
+            const now = new Date();
+
+            timeBlocks.forEach((block, index) => {
+                const blockElement = document.getElementById(`block-${index}`);
+                if (!blockElement) return;
+
+                const statusContainer = blockElement.querySelector('.status-container');
+                const titleElement = blockElement.querySelector('.task-title');
+                const progressBarContainer = blockElement.querySelector('.progress-bar-container');
+                const progressBarFill = blockElement.querySelector('.progress-bar-fill');
+                
+                const startTime = parseTimeToDate(block.start);
+                const endTime = parseTimeToDate(block.end);
+
+                if (now > endTime) {
+                    blockElement.className = 'time-block-item relative p-4 rounded-xl border-l-4 transition flex flex-col justify-between group overflow-hidden bg-gray-100/70 opacity-60';
+                    titleElement.className = 'text-sm font-medium text-gray-400 line-through task-title';
+                    statusContainer.className = 'text-xs status-container font-medium px-2 py-0.5 rounded-md bg-gray-200 text-gray-600';
+                    statusContainer.innerText = '✓ Selesai';
+                    progressBarContainer.classList.add('hidden');
+
+                    if (block.status !== 'ended') {
+                        block.status = 'ended';
+                        localStorage.setItem('timeBlocks', JSON.stringify(timeBlocks));
+                        playEndSound();
+                    }
+                } 
+                else if (now >= startTime && now <= endTime) {
+                    blockElement.className = 'time-block-item relative p-4 rounded-xl border-l-4 transition flex flex-col justify-between group overflow-hidden bg-blue-50/30 ring-1 ring-blue-100/50';
+                    titleElement.className = 'text-sm font-bold text-gray-900 task-title';
+                    statusContainer.className = 'text-xs status-container font-bold px-2 py-0.5 rounded-md bg-[#4285F4] text-white';
+                    
+                    const totalDuration = endTime - startTime;
+                    const elapsed = now - startTime;
+                    const progressPercent = Math.min((elapsed / totalDuration) * 100, 100);
+                    
+                    const remainingMs = endTime - now;
+                    const remMins = Math.floor(remainingMs / 60000);
+                    
+                    statusContainer.innerText = `Aktif (${remMins}m lagi)`;
+
+                    progressBarContainer.classList.remove('hidden');
+                    progressBarFill.style.width = `${progressPercent}%`;
+
+                    if (block.status !== 'started') {
+                        block.status = 'started';
+                        localStorage.setItem('timeBlocks', JSON.stringify(timeBlocks));
+                        playStartSound();
+                    }
+                } 
+                else {
+                    blockElement.className = 'time-block-item relative p-4 rounded-xl border-l-4 transition flex flex-col justify-between group overflow-hidden bg-gray-50/50';
+                    titleElement.className = 'text-sm font-medium text-gray-800 task-title';
+                    progressBarContainer.classList.add('hidden');
+                    
+                    const diffMs = startTime - now;
+                    const diffHrs = Math.floor(diffMs / 3600000);
+                    const diffMins = Math.floor((diffMs % 3600000) / 60000);
+                    const diffSecs = Math.floor((diffMs % 60000) / 1000);
+
+                    statusContainer.className = 'text-xs status-container font-medium px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-100';
+                    
+                    let countdownText = 'Mulai dlm ';
+                    if (diffHrs > 0) countdownText += `${diffHrs}j `;
+                    countdownText += `${diffMins}m ${diffSecs}s`;
+                    
+                    statusContainer.innerText = countdownText;
+                }
+            });
+        }
+
+        setInterval(updateTimers, 1000);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            initAudio();
+            
+            const name = document.getElementById('task-name').value;
+            const start = document.getElementById('start-time').value;
+            const end = document.getElementById('end-time').value;
+            const color = document.querySelector('input[name="color-block"]:checked').value;
+
+            if (start >= end) {
+                alert('Waktu selesai harus setelah waktu mulai!');
+                return;
+            }
+
+            timeBlocks.push({ name, start, end, color, status: 'waiting' });
+            localStorage.setItem('timeBlocks', JSON.stringify(timeBlocks));
+            renderTimeline();
+            form.reset();
+        });
+
+        window.deleteBlock = function(index) {
+            timeBlocks.splice(index, 1);
+            localStorage.setItem('timeBlocks', JSON.stringify(timeBlocks));
+            renderTimeline();
+        }
+
+        clearAllBtn.addEventListener('click', () => {
+            if (confirm('Hapus semua rencana blok waktu untuk hari ini?')) {
+                timeBlocks = [];
+                localStorage.removeItem('timeBlocks');
+                renderTimeline();
+            }
+        });
+
+        document.body.addEventListener('click', initAudio, { once: true });
+
+        renderTimeline();
+    </script>
+</body>
+</html>
